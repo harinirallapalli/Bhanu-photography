@@ -681,7 +681,7 @@ document.addEventListener("DOMContentLoaded", function () {
         const message = document.getElementById("message").value.trim();
         const eventTime = document.getElementById("event-time").value;
 
-        if (!name || !phone || !service || !date || !location) {
+        if (!name || !phone || !service || !date || !location || !eventTime) {
             alert("⚠️ Please fill all required fields.");
             return;
         }
