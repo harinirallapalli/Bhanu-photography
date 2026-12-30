@@ -40,12 +40,15 @@ app.get("/test-db", async (req, res) => {
 });
 // Create a new booking
 app.post("/api/bookings", async (req, res) => {
+
     try {
+
         const {
             customer_name,
             email,
             phone,
             event_type,
+            frame_size,
             event_date,
             event_time,
             location,
@@ -54,14 +57,25 @@ app.post("/api/bookings", async (req, res) => {
 
         const result = await pool.query(
             `INSERT INTO bookings
-            (customer_name, email, phone, event_type, event_date, event_time, location, requirements)
-            VALUES ($1, $2, $3, $4, $5, $6, $7, $8)
+            (
+                customer_name,
+                email,
+                phone,
+                event_type,
+                frame_size,
+                event_date,
+                event_time,
+                location,
+                requirements
+            )
+            VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9)
             RETURNING *`,
             [
                 customer_name,
                 email,
                 phone,
                 event_type,
+                frame_size || null,
                 event_date,
                 event_time || null,
                 location,
@@ -70,18 +84,20 @@ app.post("/api/bookings", async (req, res) => {
         );
 
         res.status(201).json({
-            message: "✅ Booking created successfully!",
+            message: "Booking created successfully!",
             booking: result.rows[0]
         });
 
     } catch (error) {
+
         console.error("Booking error:", error.message);
 
         res.status(500).json({
-            message: "❌ Failed to create booking",
-            error: error.message
+            message: "Failed to create booking"
         });
+
     }
+
 });
 
 app.listen(PORT, () => {
