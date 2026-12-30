@@ -9,6 +9,9 @@ const app = express();
 const PORT = process.env.PORT || 5000;
 
 app.use(cors());
+
+app.use("/api/gallery", require("./gallery-api")(pool));
+
 app.use(express.json());
 
 // Test server
