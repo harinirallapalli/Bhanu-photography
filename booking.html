@@ -6,7 +6,7 @@
 
     <title>Book a Session | Bhanu Photography</title>
 
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=5">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -322,6 +322,14 @@
                                     Portrait Photography
                                 </option>
 
+                                <option value="Saree Ceremony Photography">
+                                    Saree Ceremony Photography
+                                </option>
+
+                                <option value="Custom Photo Frames">
+                                    Custom Photo Frames
+                                </option>
+
                                 <option value="Other">
                                     Other
                                 </option>
@@ -352,6 +360,79 @@
                                 required>
 
                         </div>
+
+                    </div>
+
+                </div>
+
+                <!-- CUSTOM PHOTO FRAMES -->
+                 
+                <div class="form-group">
+
+                    <label for="bookingFrameSize">
+                        Custom Photo Frames
+                    </label>
+
+                    <div class="input-box">
+
+                        <i class="fa-solid fa-image"></i>
+
+                        <select id="bookingFrameSize" name="frame_size">
+
+                            <option value="">Select Frame Size</option>
+                            <option>6 x 8 Inches - ₹250</option>
+                            <option>8 x 12 Inches - ₹400</option>
+                            <option>10 x 15 Inches - ₹600</option>
+                            <option>12 x 18 Inches - ₹850</option>
+                            <option>16 x 20 Inches - ₹1200</option>
+                            <option>16 x 24 Inches - ₹1500</option>
+                            <option>20 x 30 Inches - ₹2200</option>
+                            <option>24 x 36 Inches - ₹3000</option>
+                            <option value="Custom Size">Custom Size</option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+                <div class="form-group"
+                    id="bookingCustomSizeGroup"
+                    style="display:none;">
+
+                    <label for="bookingCustomSize">
+                        Enter Custom Frame Size *
+                    </label>
+
+                    <div class="input-box">
+
+                        <i class="fa-solid fa-ruler"></i>
+
+                        <input type="text"
+                            id="bookingCustomSize"
+                            placeholder="Example: 18 x 24 Inches"
+                            disabled>
+
+                    </div>
+
+                </div>
+
+                <div class="form-group"
+                    id="otherServiceGroup"
+                    style="display:none;">
+
+                    <label for="otherService">
+                        Enter Your Service *
+                    </label>
+
+                    <div class="input-box">
+
+                        <i class="fa-solid fa-pen"></i>
+
+                        <input type="text"
+                            id="otherService"
+                            placeholder="Type your required service"
+                            disabled>
 
                     </div>
 
@@ -663,10 +744,47 @@ document.addEventListener("DOMContentLoaded", function () {
 
     const bookingForm = document.getElementById("bookingForm");
 
-    if (!bookingForm) {
-        console.error("Booking form not found!");
-        return;
+    if (!bookingForm) return;
+
+    const serviceSelect = document.getElementById("service");
+    const frameSelect = document.getElementById("bookingFrameSize");
+    const customGroup = document.getElementById("bookingCustomSizeGroup");
+    const customSize = document.getElementById("bookingCustomSize");
+
+    function updateFrameFields() {
+
+        const isCustom = frameSelect.value === "Custom Size";
+
+        customGroup.style.display = isCustom ? "block" : "none";
+        customSize.required = isCustom;
+        customSize.disabled = !isCustom;
+
+        frameSelect.required =
+            serviceSelect.value === "Custom Photo Frames";
+
+            const isOther = serviceSelect.value === "Other";
+
+            const otherGroup = document.getElementById("otherServiceGroup");
+            const otherInput = document.getElementById("otherService");
+
+                otherGroup.style.display = isOther ? "block" : "none";
+                otherInput.required = isOther;
+otherInput.disabled = !isOther;
     }
+
+    frameSelect.addEventListener("change", function () {
+
+        if (frameSelect.value && !serviceSelect.value) {
+            serviceSelect.value = "Custom Photo Frames";
+        }
+
+        updateFrameFields();
+
+    });
+
+    serviceSelect.addEventListener("change", updateFrameFields);
+
+    updateFrameFields();
 
     bookingForm.addEventListener("submit", async function (e) {
 
@@ -675,36 +793,70 @@ document.addEventListener("DOMContentLoaded", function () {
         const name = document.getElementById("name").value.trim();
         const email = document.getElementById("email").value.trim();
         const phone = document.getElementById("phone").value.trim();
-        const service = document.getElementById("service").value;
+        let service = serviceSelect.value;
+
+        if (service === "Other") {
+
+            service = document.getElementById("otherService").value.trim();
+
+            if (!service) {
+                alert("Please enter your required service.");
+                return;
+            }
+
+        }
         const date = document.getElementById("date").value;
         const location = document.getElementById("location").value.trim();
         const message = document.getElementById("message").value.trim();
         const eventTime = document.getElementById("event-time").value;
 
-        if (!name || !phone || !service || !date || !location || !eventTime) {
-            alert("⚠️ Please fill all required fields.");
+        let frameSize = frameSelect.value;
+
+        if (service === "Custom Photo Frames" && !frameSize) {
+            alert("Please select a frame size.");
+            return;
+        }
+
+        if (frameSize === "Custom Size") {
+
+            if (!customSize.value.trim()) {
+                alert("Please enter your custom frame size.");
+                return;
+            }
+
+            frameSize = customSize.value.trim() +
+                        " (Custom Size - Price to be confirmed)";
+        }
+
+        if (!name || !phone || !service || !date ||
+            !location || !eventTime) {
+
+            alert("Please fill all required fields.");
             return;
         }
 
         const bookingData = {
+
             customer_name: name,
             email: email,
             phone: phone,
             event_type: service,
+            frame_size: frameSize || null,
             event_date: date,
-            event_time: document.getElementById("event-time").value,
+            event_time: eventTime,
             location: location,
-            requirements: message || "No additional requirements"
-        };
 
-        console.log("Sending booking:", bookingData);
+            requirements: [
+                frameSize ? "Frame Size & Price: " + frameSize : "",
+                message
+            ].filter(Boolean).join("\n") || "No additional requirements"
+
+        };
 
         const button = bookingForm.querySelector(".submit-btn");
 
-        if (button) {
-            button.disabled = true;
-            button.innerHTML = "Sending...";
-        }
+        button.disabled = true;
+        button.innerHTML = "Sending...";
 
         try {
 
@@ -723,53 +875,41 @@ document.addEventListener("DOMContentLoaded", function () {
 
             const result = await response.json();
 
-            console.log("Server response:", result);
-
             if (response.ok) {
 
-                alert(
-                    "✅ Booking request sent successfully!\n\n" +
-                    "Thank you " + name + "!"
-                );
+                alert("Booking request sent successfully!\nThank you " + name);
 
                 bookingForm.reset();
+                updateFrameFields();
 
             } else {
 
-                alert(
-                    "❌ Booking failed!\n\n" +
-                    (result.message || "Please try again.")
-                );
+                alert(result.message || "Booking failed. Please try again.");
 
-                console.error(result);
             }
 
         } catch (error) {
 
-            console.error("Booking error:", error);
-
-            alert(
-                "❌ Cannot connect to the booking server.\n\n" +
-                "Please try again later."
-            );
+            console.error(error);
+            alert("Cannot connect to the booking server.");
 
         } finally {
 
-            if (button) {
-                button.disabled = false;
-                button.innerHTML =
-                    '<i class="fa-solid fa-calendar-check"></i> Send Booking Request';
-            }
+            button.disabled = false;
+
+            button.innerHTML =
+                '<i class="fa-solid fa-calendar-check"></i> Send Booking Request';
 
         }
 
     });
 
 });
+
 </script>
 
 
-
+<script src="script.js?v=5"></script>
 
 </body>
 </html>

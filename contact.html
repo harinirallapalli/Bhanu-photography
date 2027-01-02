@@ -6,7 +6,7 @@
 
     <title>Contact | Bhanu Photography</title>
 
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=5">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -339,40 +339,51 @@
                             <i class="fa-solid fa-camera"></i>
 
                             <select id="service">
-
-                                <option value="">
-                                    Select service
-                                </option>
-
-                                <option>
-                                    Wedding Photography
-                                </option>
-
-                                <option>
-                                    Pre-Wedding Photography
-                                </option>
-
-                                <option>
-                                    Birthday Photography
-                                </option>
-
-                                <option>
-                                    Baby Photography
-                                </option>
-
-                                <option>
-                                    Portrait Photography
-                                </option>
-
-                                <option>
-                                    Other
-                                </option>
+                                <option value="">Select Service</option>
+                                <option>Wedding Photography</option>
+                                <option>Pre-Wedding Photography</option>
+                                <option>Birthday Photography</option>
+                                <option>Baby Photography</option>
+                                <option>Portrait Photography</option>
+                                <option>Saree Ceremony Photography</option>
+                                <option>Other</option>
 
                             </select>
-
                         </div>
 
                     </div>
+
+
+                    <!-- CUSTOM PHOTO FRAMES SEPARATE BOX -->
+
+                    <div class="form-group">
+
+                        <label for="contactFrameSize">
+                            Custom Photo Frames
+                        </label>
+
+                    <div class="input-box">
+
+                        <i class="fa-solid fa-image"></i>
+
+                            <select id="contactFrameSize">
+
+                                <option value="">Select Frame Size</option>
+                                <option>6 x 8 Inches - ₹250</option>
+                                <option>8 x 12 Inches - ₹400</option>
+                                <option>10 x 15 Inches - ₹600</option>
+                                <option>12 x 18 Inches - ₹850</option>
+                                <option>16 x 20 Inches - ₹1200</option>
+                                <option>16 x 24 Inches - ₹1500</option>
+                                <option>20 x 30 Inches - ₹2200</option>
+                                <option>24 x 36 Inches - ₹3000</option>
+
+                            </select>
+
+                    </div>
+
+                    </div>
+
 
 
                     <div class="form-group">
@@ -394,6 +405,8 @@
                     </div>
 
                 </div>
+                
+                
 
 
                 <div class="form-group">
@@ -624,78 +637,232 @@
 
 <script>
 
-/* ================= MOBILE MENU ================= */
+/* ADVANCED CONTACT FORM */
 
-const menuBtn =
-    document.getElementById("menuBtn");
+const contactForm = document.getElementById("contactForm");
 
-const navMenu =
-    document.getElementById("navMenu");
+const serviceSelect = document.getElementById("service");
 
-menuBtn.addEventListener("click", () => {
+serviceSelect.innerHTML = `
+    <option value="">Select Service</option>
+    <option>Wedding Photography</option>
+    <option>Pre-Wedding Photography</option>
+    <option>Birthday Photography</option>
+    <option>Baby Photography</option>
+    <option>Portrait Photography</option>
+    <option>Saree Ceremony Photography</option>
+    <option>Custom Photo Frames</option>
+    <option>Other</option>
+`;
 
-    navMenu.classList.toggle("show");
+/* CREATE ADDITIONAL FIELDS */
 
-});
+const extraFields = document.createElement("div");
+
+extraFields.innerHTML = `
+
+    <div class="form-group"
+         id="otherServiceGroup"
+         style="display:none;">
+
+        <label for="otherService">
+            Enter Your Service *
+        </label>
+
+        <div class="input-box">
+
+            <i class="fa-solid fa-pen"></i>
+
+            <input type="text"
+                   id="otherService"
+                   placeholder="Type your required service">
+
+        </div>
+
+    </div>
 
 
-/* ================= CONTACT FORM ================= */
+    <div class="form-group"
+         id="frameSizeGroup"
+         style="display:none;">
 
-const contactForm =
-    document.getElementById("contactForm");
+        <label for="frameSize">
+            Select Frame Size *
+        </label>
+
+        <div class="input-box">
+
+            <i class="fa-solid fa-image"></i>
+
+            <select id="frameSize">
+
+                <option value="">Select Size</option>
+
+                <option value="6 x 8 Inches - ₹250">
+                    6 x 8 Inches - ₹250
+                </option>
+
+                <option value="8 x 12 Inches - ₹400">
+                    8 x 12 Inches - ₹400
+                </option>
+
+                <option value="10 x 15 Inches - ₹600">
+                    10 x 15 Inches - ₹600
+                </option>
+
+                <option value="12 x 18 Inches - ₹850">
+                    12 x 18 Inches - ₹850
+                </option>
+
+                <option value="16 x 20 Inches - ₹1200">
+                    16 x 20 Inches - ₹1200
+                </option>
+
+                <option value="16 x 24 Inches - ₹1500">
+                    16 x 24 Inches - ₹1500
+                </option>
+
+                <option value="20 x 30 Inches - ₹2200">
+                    20 x 30 Inches - ₹2200
+                </option>
+
+                <option value="24 x 36 Inches - ₹3000">
+                    24 x 36 Inches - ₹3000
+                </option>
+
+            </select>
+
+        </div>
+
+    </div>
+
+`;
+
+const serviceRow = serviceSelect.closest(".form-row");
+
+serviceRow.insertAdjacentElement("afterend", extraFields);
+
+
+/* CONDITIONAL FIELDS */
+
+const otherGroup = document.getElementById("otherServiceGroup");
+const otherInput = document.getElementById("otherService");
+
+const frameGroup = document.getElementById("frameSizeGroup");
+const frameSelect = document.getElementById("frameSize");
+
+const messageInput = document.getElementById("message");
+
+const messageLabel = messageInput
+    .closest(".form-group")
+    .querySelector("label");
+
+const submitButton = contactForm.querySelector(".submit-btn");
+
+function updateServiceFields() {
+
+    const isOther = serviceSelect.value === "Other";
+    const isFrame =
+        serviceSelect.value === "Custom Photo Frames";
+
+    otherGroup.style.display = isOther ? "block" : "none";
+    otherInput.required = isOther;
+    otherInput.disabled = !isOther;
+
+    frameGroup.style.display = isFrame ? "block" : "none";
+    frameSelect.required = isFrame;
+    frameSelect.disabled = !isFrame;
+
+    messageInput.required = !isFrame;
+
+    messageLabel.textContent = isFrame
+        ? "Additional Requirements (Optional)"
+        : "Your Message *";
+
+    messageInput.placeholder = isFrame
+        ? "Any special frame requirements..."
+        : "Tell us about your event...";
+
+    submitButton.innerHTML = isFrame
+        ? '<i class="fa-brands fa-whatsapp"></i> Book Frame'
+        : '<i class="fa-solid fa-paper-plane"></i> Send Message';
+}
+
+serviceSelect.addEventListener("change", updateServiceFields);
+
+updateServiceFields();
+
+
+/* WHATSAPP SUBMISSION */
 
 contactForm.addEventListener("submit", function(event) {
 
     event.preventDefault();
 
+    const name = document.getElementById("name").value.trim();
 
-    const name =
-        document.getElementById("name").value.trim();
+    const phone = document.getElementById("phone").value.trim();
 
-    const phone =
-        document.getElementById("phone").value.trim();
+    const email = document.getElementById("email").value.trim();
 
-    const email =
-        document.getElementById("email").value.trim();
+    const date = document.getElementById("date").value;
 
-    const service =
-        document.getElementById("service").value;
+    const message = messageInput.value.trim();
 
-    const date =
-        document.getElementById("date").value;
+    let service = serviceSelect.value;
 
-    const message =
-        document.getElementById("message").value.trim();
+    let frameDetails = "";
 
+    if (service === "Other") {
 
-    const whatsappMessage =
-        `Hello Bhanu Photography!
+        if (!otherInput.value.trim()) {
+            otherInput.focus();
+            return;
+        }
 
-I would like to contact you.
+        service = otherInput.value.trim();
+    }
+
+    if (service === "Custom Photo Frames") {
+
+        if (!frameSelect.value) {
+            frameSelect.focus();
+            return;
+        }
+
+        frameDetails = `
+Frame Size & Price: ${frameSelect.value}
+`;
+    }
+
+    const whatsappMessage = `
+Hello Bhanu Photography!
+
+I would like to make an enquiry.
 
 Name: ${name}
 Phone: ${phone}
 Email: ${email || "Not provided"}
 Service: ${service || "Not selected"}
 Event Date: ${date || "Not provided"}
-
-Message:
-${message}`;
-
+${frameDetails}
+Message: ${message || "No additional requirements"}
+`;
 
     const whatsappURL =
-        "https://wa.me/916304740134?text="
-        + encodeURIComponent(whatsappMessage);
-
+        "https://wa.me/916304740134?text=" +
+        encodeURIComponent(whatsappMessage);
 
     window.open(
         whatsappURL,
-        "_blank"
+        "_blank",
+        "noopener,noreferrer"
     );
 
 });
 
 </script>
+
 
 </body>
 </html>

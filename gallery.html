@@ -7,7 +7,7 @@
 
     <title>Gallery | Bhanu Photography</title>
 
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=5">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,9 +16,55 @@
 
     <link rel="stylesheet"
           href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <style>
+
+        /* GALLERY - ORIGINAL PHOTO SIZES */
+
+        body.gallery-page .gallery-section .gallery-grid {
+            display: block !important;
+            column-count: 3 !important;
+            column-gap: 15px !important;
+            height: auto !important;
+        }
+
+        body.gallery-page .gallery-section .gallery-grid > .gallery-item {
+            display: inline-block;
+            width: 100% !important;
+            height: auto !important;
+            min-height: 0 !important;
+            max-height: none !important;
+            aspect-ratio: auto !important;
+            margin: 0 0 15px !important;
+            break-inside: avoid;
+            vertical-align: top;
+        }
+        body.gallery-page .gallery-section .gallery-grid > .gallery-item img {
+            display: block !important;
+            position: static !important;
+            width: 100% !important;
+            height: auto !important;
+            max-height: none !important;
+            object-fit: contain !important;
+            aspect-ratio: auto !important;
+        }
+
+        @media (max-width: 1024px) {
+            body.gallery-page .gallery-section .gallery-grid {
+                column-count: 2 !important;
+            }
+        }
+
+        @media (max-width: 600px) {
+            body.gallery-page .gallery-section .gallery-grid {
+                column-count: 1 !important;
+            }
+        }
+
+    </style>
 </head>
 
-<body>
+<body class="gallery-page">
 
 <!-- NAVBAR -->
 
@@ -39,6 +85,13 @@
             <a href="services.html">Services</a>
             <a href="pricing.html">Pricing</a>
             <a href="contact.html">Contact</a>
+
+        
+            <!-- Mobile Book Now -->
+            <a href="booking.html" class="book-btn mobile-book">
+                <i class="fa-solid fa-calendar-days"></i>
+                Book Now
+            </a>
         </div>
 
         <!-- Book Now -->
@@ -121,7 +174,14 @@
         <button class="filter-btn" data-filter="portrait">
             Portrait
         </button>
+        
+        <button class="filter-btn" data-filter="saree">
+            Saree Ceremony
+        </button>
 
+        <button class="filter-btn" data-filter="frames">
+            Custom Photo Frames
+        </button>
     </div>
 
 
@@ -223,7 +283,7 @@
 
         <div class="gallery-item portrait">
 
-            <img src="images/baby outdoor.jpeg"
+            <img src="images/portrait.jpg"
                  alt="Portrait Photography">
             <div class="overlay">
 
@@ -404,6 +464,10 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 });
 </script>
+
+<script src="script.js?v=5"></script>
+
+<script src="gallery-live.js?v=1"></script>
 </body>
 
 

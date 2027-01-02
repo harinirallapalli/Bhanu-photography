@@ -11,7 +11,7 @@ async function loadBookings() {
 
     bookingTableBody.innerHTML = `
         <tr>
-            <td colspan="10" class="loading">
+            <td colspan="11" class="loading">
                 Loading bookings...
             </td>
         </tr>
@@ -40,7 +40,7 @@ async function loadBookings() {
 
         bookingTableBody.innerHTML = `
             <tr>
-                <td colspan="10" class="loading">
+                <td colspan="11" class="loading">
                     ❌ Failed to load bookings
                 </td>
             </tr>
@@ -59,7 +59,7 @@ function displayBookings(bookings) {
 
         bookingTableBody.innerHTML = `
             <tr>
-                <td colspan="10" class="loading">
+                <td colspan="11" class="loading">
                     No bookings found.
                 </td>
             </tr>
@@ -72,12 +72,12 @@ function displayBookings(bookings) {
     bookingTableBody.innerHTML = "";
 
 
-    bookings.forEach((booking) => {
+    bookings.forEach((booking,index) => {
 
         const row = document.createElement("tr");
 
         row.innerHTML = `
-            <td>${booking.id}</td>
+            <td>${index + 1}</td>
 
             <td>${booking.customer_name}</td>
 
@@ -86,6 +86,8 @@ function displayBookings(bookings) {
             <td>${booking.phone}</td>
 
             <td>${booking.event_type}</td>
+
+            <td class="frame-size-cell">${booking.frame_size || "-"}</td>
 
             <td>${formatDate(booking.event_date)}</td>
 
@@ -132,7 +134,15 @@ function displayBookings(bookings) {
             </td>
         `;
 
+        row.querySelector(".frame-size-cell").textContent =
+            booking.frame_size ||
+            String(booking.requirements || "")
+                .match(/Frame Size & Price:\s*([^\r\n]+)/i)?.[1]?.trim() ||
+            "-";
+
         bookingTableBody.appendChild(row);
+
+        
 
     });
 }
@@ -212,12 +222,12 @@ function displayBookings(bookings) {
     bookingTableBody.innerHTML = "";
 
 
-    bookings.forEach((booking) => {
+    bookings.forEach((booking,index) => {
 
         const row = document.createElement("tr");
 
         row.innerHTML = `
-            <td>${booking.id}</td>
+            <td>${index + 1}</td>
 
             <td>${booking.customer_name}</td>
 
@@ -226,6 +236,8 @@ function displayBookings(bookings) {
             <td>${booking.phone}</td>
 
             <td>${booking.event_type}</td>
+
+            <td class="frame-size-cell"></td>
 
             <td>${formatDate(booking.event_date)}</td>
 
@@ -265,7 +277,15 @@ function displayBookings(bookings) {
             </td>
         `;
 
+        row.querySelector(".frame-size-cell").textContent =
+            booking.frame_size ||
+            String(booking.requirements || "")
+                .match(/Frame Size & Price:\s*([^\r\n]+)/i)?.[1]?.trim() ||
+            "-";
+
         bookingTableBody.appendChild(row);
+
+        
 
     });
 }

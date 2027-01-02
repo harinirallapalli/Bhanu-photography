@@ -8,16 +8,93 @@
 
     <title>Admin Dashboard | Bhanu Photography</title>
 
-    <link rel="stylesheet" href="admin.css">
+    <link rel="stylesheet" href="/admin/admin.css">
 
+    <style>
+    body {
+        background: #0b0b0b !important;
+    }
+
+    .admin-header {
+        background: #101010 !important;
+        border-bottom: 1px solid #d4af37 !important;
+        box-shadow: none !important;
+        padding: 15px 35px !important;
+    }
+
+    .admin-header .logo img {
+        width: 220px !important;
+        height: 65px !important;
+        object-fit: contain !important;
+        display: block !important;
+    }
+
+    .admin-header h1 {
+        color: #d4af37 !important;
+    }
+
+    .summary-card,
+    .booking-statistics,
+    .chart-container,
+    .table-container {
+        background: #181818 !important;
+        border: 1px solid #806b32 !important;
+        box-shadow: none !important;
+    }
+
+    .summary-card h3,
+    .booking-statistics h2,
+    .dashboard-top h2 {
+        color: #d4af37 !important;
+    }
+
+    #refreshBtn {
+        background: #d4af37 !important;
+        color: #000000 !important;
+    }
+
+    #logoutBtn {
+        background: #181818 !important;
+        border: 1px solid #d4af37 !important;
+        color: #d4af37 !important;
+    }
+
+    thead th {
+        background: #d4af37 !important;
+        color: #000000 !important;
+    }
+
+    table {
+        background: #181818 !important;
+    }
+
+    #searchBooking,
+    #statusFilter {
+        background: #181818 !important;
+        border-color: #d4af37 !important;
+    }
+
+    @media (max-width: 600px) {
+        .admin-header .logo img {
+            width: 180px !important;
+            height: 55px !important;
+            margin: auto !important;
+        }
+
+        .admin-header {
+            padding: 15px !important;
+        }
+    }
+</style>
 </head>
 
 <body>
 
     <header class="admin-header">
-        
+
         <div class="logo">
-            📸 Bhanu Photography
+            <img src="/images/bhanu-photography-transparent-final.png"
+            alt="Bhanu Photography">
         </div>
 
         <div class="admin-header-right">
@@ -32,6 +109,23 @@
     </header>
     
     <main class="admin-container">
+
+        <div style="margin-bottom: 25px; text-align: right;">
+
+        <a href="/admin/photos.html"
+           style="background:#d4af37;
+                  color:#111;
+                  padding:12px 22px;
+                  border-radius:8px;
+                  text-decoration:none;
+                  font-weight:bold;
+                  display:inline-block;">
+
+            Manage Gallery Photos
+
+        </a>
+
+        </div>
         <!-- SUMMARY CARDS -->
         <div class="summary-cards">
             <div class="summary-card">
@@ -104,11 +198,12 @@
 
                     <tr>
 
-                        <th>ID</th>
+                        <th>s.no</th>
                         <th>Customer</th>
                         <th>Email</th>
                         <th>Phone</th>
                         <th>Event</th>
+                        <th>Frame Size</th>
                         <th>Date</th>
                         <th>Time</th>
                         <th>Location</th>
@@ -124,7 +219,7 @@
 
                     <tr>
 
-                        <td colspan="10" class="loading">
+                        <td colspan="11" class="loading">
                             Loading bookings...
                         </td>
 
@@ -139,7 +234,7 @@
     </main>
 
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <script src="admin.js"></script>
+    <script src="/admin/admin.js?v=20"></script>
 
 </body>
 

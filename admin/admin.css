@@ -860,3 +860,249 @@ tbody tr:hover {
     height: 320px !important;
     max-width: 100% !important;
 }
+/* PREMIUM BLACK & GOLD ADMIN THEME */
+
+body {
+    background: #0b0b0b;
+    color: #f5f5f5;
+    min-height: 100vh;
+    color-scheme: dark;
+}
+
+/* HEADER */
+
+.admin-header {
+    background: linear-gradient(135deg, #080808, #222222);
+    border-bottom: 1px solid #d4af37;
+    box-shadow: 0 4px 20px rgba(212,175,55,0.12);
+}
+
+.admin-header .logo,
+.admin-header h1 {
+    color: #d4af37;
+}
+
+/* SUMMARY CARDS */
+
+.summary-card {
+    background: linear-gradient(145deg, #181818, #101010);
+    border: 1px solid #806b32;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+}
+
+.summary-card:hover {
+    border-color: #d4af37;
+    box-shadow: 0 8px 25px rgba(212,175,55,0.18);
+}
+
+.summary-card h3 {
+    color: #d4af37;
+}
+
+#totalBookings {
+    color: #ffffff;
+}
+
+#pendingBookings {
+    color: #facc15;
+}
+
+#confirmedBookings {
+    color: #4ade80;
+}
+
+#cancelledBookings {
+    color: #f87171;
+}
+
+/* HEADINGS */
+
+.dashboard-top h2,
+.booking-statistics h2 {
+    color: #d4af37;
+}
+
+.dashboard-top p {
+    color: #aaaaaa;
+}
+
+/* REFRESH BUTTON */
+
+#refreshBtn {
+    background: linear-gradient(135deg, #b18b20, #f0d477);
+    color: #111111;
+}
+
+#refreshBtn:hover {
+    background: #f5dc88;
+}
+
+/* LOGOUT BUTTON */
+
+#logoutBtn {
+    background: #151515;
+    color: #d4af37;
+    border: 1px solid #d4af37;
+}
+
+#logoutBtn:hover {
+    background: #d4af37;
+    color: #111111;
+    border-color: #d4af37;
+}
+
+/* SEARCH AND FILTER */
+
+#searchBooking,
+#statusFilter {
+    background: #181818;
+    color: #ffffff;
+    border: 1px solid #806b32;
+}
+
+#searchBooking::placeholder {
+    color: #aaaaaa;
+}
+
+#searchBooking:focus,
+#statusFilter:focus {
+    border-color: #d4af37;
+    box-shadow: 0 0 10px rgba(212,175,55,0.2);
+}
+
+/* BOOKING STATISTICS */
+
+.booking-statistics {
+    background: #141414;
+    border: 1px solid #806b32;
+    box-shadow: 0 0 15px rgba(212,175,55,0.1);
+}
+
+.chart-container {
+    background: #101010;
+    border: 1px solid #66552d;
+    box-shadow: none;
+}
+
+.chart-container h2,
+.chart-container h3 {
+    color: #d4af37 !important;
+}
+
+/* BOOKING TABLE */
+
+.table-container {
+    background: #141414;
+    border: 1px solid #806b32;
+}
+
+table {
+    background: #141414;
+    color: #ffffff;
+}
+
+thead,
+thead th {
+    background: linear-gradient(135deg, #b18b20, #d4af37);
+    color: #111111;
+}
+
+tbody td {
+    color: #dddddd;
+    border-bottom: 1px solid #303030;
+}
+
+tbody tr:hover {
+    background: #242116;
+}
+
+/* STATUS DROPDOWN */
+
+.status-select,
+.status-cell select {
+    background: #181818 !important;
+    border: 1px solid #806b32 !important;
+    color: #ffffff !important;
+}
+
+.status-cell select:hover,
+.status-cell select:focus {
+    border-color: #d4af37 !important;
+    box-shadow: 0 0 8px rgba(212,175,55,0.2);
+}
+
+.status-cell select option {
+    background-color: #181818 !important;
+}
+
+/* DELETE BUTTON */
+
+.delete-btn,
+.status-cell button {
+    background: #991b1b !important;
+    border: 1px solid #dc2626 !important;
+    color: #ffffff !important;
+}
+
+.delete-btn:hover,
+.status-cell button:hover {
+    background: #dc2626 !important;
+    box-shadow: none;
+}
+
+/* SCROLLBAR */
+
+.table-container::-webkit-scrollbar-track {
+    background: #111111;
+}
+
+.table-container::-webkit-scrollbar-thumb {
+    background: #b18b20;
+}
+
+.table-container::-webkit-scrollbar-thumb:hover {
+    background: #d4af37;
+}
+
+.loading {
+    color: #aaaaaa;
+}
+/* ADMIN DASHBOARD LOGO */
+
+.admin-header .logo img {
+    width: 230px;
+    height: auto;
+    display: block;
+    object-fit: contain;
+}
+
+/* MOBILE LOGO SIZE */
+
+@media (max-width: 600px) {
+    .admin-header .logo img {
+        width: 180px;
+        height: auto;
+        margin: 0 auto;
+    }
+}
+body {
+    background: #0b0b0b !important;
+}
+
+.admin-header {
+    background: #000000 !important;
+    border-bottom: 2px solid #d4af37 !important;
+}
+
+.admin-header h1 {
+    color: #d4af37 !important;
+}
+
+.summary-card {
+    background: #181818 !important;
+    border: 1px solid #d4af37 !important;
+}
+
+.summary-card h3 {
+    color: #d4af37 !important;
+}

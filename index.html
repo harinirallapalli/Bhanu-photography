@@ -6,7 +6,7 @@
 
     <title>Bhanu Photography | Capturing Moments, Creating Memories</title>
 
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=10">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,6 +15,27 @@
 
     <link rel="stylesheet"
           href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <style>
+@media screen and (max-width: 768px) {
+
+    #homeHero {
+        background-image: url("/images/hero-mobile.png") !important;
+        background-size: cover !important;
+        background-position: center !important;
+        background-repeat: no-repeat !important;
+        width: 100% !important;
+        height: auto !important;
+        min-height: 0 !important;
+        aspect-ratio: 9 / 16 !important;
+    }
+
+    #homeHero .hero-overlay {
+        background: rgba(0,0,0,0.25) !important;
+    }
+
+}
+</style>
 </head>
 
 <body>
@@ -37,6 +58,12 @@
             <a href="services.html">Services</a>
             <a href="pricing.html">Pricing</a>
             <a href="contact.html">Contact</a>
+
+        <!-- Mobile Book Now -->
+            <a href="booking.html" class="book-btn mobile-book">
+                <i class="fa-solid fa-calendar-days"></i>
+                Book Now
+            </a>
         </div>
 
         <!-- Book Button -->
@@ -46,9 +73,15 @@
         </a>
 
         <!-- Mobile menu -->
-        <button class="menu-toggle" id="menuToggle">
+        <button
+            class="menu-toggle"
+            id="menuToggle"
+            type="button"
+            aria-label="Open menu"
+            aria-expanded="false">
             <i class="fa-solid fa-bars"></i>
         </button>
+         
 
     </nav>
 </header>
@@ -56,7 +89,7 @@
 
 <!-- ================= HERO ================= -->
 
-<section class="hero">
+<section class="hero" id="homeHero">
 
     <div class="hero-overlay"></div>
 
@@ -204,6 +237,102 @@
 </section>
 
 
+<!-- CINEMATIC VIDEO SECTION -->
+
+<section class="cinematic-section">
+
+    <div class="section-heading">
+
+        <p>OUR CINEMATIC WORK</p>
+
+        <h2>Cinematic <span>Films</span></h2>
+
+        <div class="line"></div>
+
+        <p class="description">
+            Beautiful moments brought to life through cinema.
+        </p>
+
+    </div>
+
+    <div class="cinematic-grid">
+
+        <!-- Wedding Video -->
+
+        <div class="cinematic-card">
+
+            <video controls playsinline preload="none"
+                   poster="images/Narsi wedding invitation with ivory groom.png">
+
+                <source src="videos/Narsi's Wedding Invitation  .Mov(1).mp4"
+                        type="video/mp4">
+
+            </video>
+
+            <div class="cinematic-info">
+                <h3>wedding invitation</h3>
+                <p>Beautiful forever moments</p>
+            </div>
+
+        </div>
+
+        <!-- Pre-Wedding Video -->
+
+        <div class="cinematic-card">
+
+            <video controls playsinline preload="none"
+                   poster="images/Naganuris wedding invitation.png">
+
+                <source src="videos/Naganuris Wedding Invitation  .Mov(1).mp4"
+                        type="video/mp4">
+
+            </video>
+
+            <div class="cinematic-info">
+                <h3>Wedding Invitation</h3>
+            </div>
+
+        </div>
+
+        <!-- Saree Ceremony Video -->
+
+        <div class="cinematic-card">
+
+            <video controls playsinline preload="none"
+                   poster="images/dhanalaxmi wedding.png">
+
+                <source src="videos/Dhanalaxmi Wed Teaser.mp4"
+                        type="video/mp4">
+
+            </video>
+
+            <div class="cinematic-info">
+                <h3>Wedding Film</h3>
+                <p>Traditional celebrations</p>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="cinematic-center">
+
+        <a href="https://youtube.com/@bhanuphotography-1"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="cinematic-btn">
+
+            <i class="fa-brands fa-youtube"></i>
+            Watch More Videos
+
+        </a>
+
+    </div>
+
+</section>
+
+
+
 <!-- ================= SERVICES ================= -->
 
 <section class="services">
@@ -316,6 +445,47 @@
 
             <a href="services.html">
                 Explore Service →
+            </a>
+
+        </div>
+
+
+        <div class="service-card">
+
+            <div class="service-icon">
+                <i class="fa-solid fa-camera-retro"></i>
+            </div>
+
+            <h3>saree Ceremony Photography</h3>
+
+            <p>
+                Capture beautiful traditional moments,
+                candid portraits and family memories.
+            </p>
+
+            <a href="services.html#saree-ceremony">
+                Explore Service →
+            </a>
+
+        </div>
+
+        <!-- PHOTO FRAMES -->
+
+        <div class="service-card">
+
+            <div class="service-icon">
+                <i class="fa-solid fa-image"></i>
+            </div>
+
+            <h3>Custom Photo Frames</h3>
+
+            <p>
+                Beautiful photo frames in different sizes
+                at affordable prices.
+            </p>
+
+            <a href="pricing.html#photo-frames">
+                View Sizes & Prices →
             </a>
 
         </div>
@@ -671,26 +841,6 @@
 
 </footer>
 
-
-<!-- ================= JAVASCRIPT ================= -->
-
-<script>
-const navbarWrapper = document.querySelector(".navbar-wrapper");
-let previousScroll = window.scrollY;
-
-window.addEventListener("scroll", function () {
-    const currentScroll = window.scrollY;
-
-    if (currentScroll > previousScroll && currentScroll > 100) {
-        navbarWrapper.classList.add("hide-navbar");
-    } else {
-        navbarWrapper.classList.remove("hide-navbar");
-    }
-
-    previousScroll = currentScroll;
-}, { passive: true });
-</script>
-
-
+<script src="script.js?v=5"></script>
 </body>
 </html>

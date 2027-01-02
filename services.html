@@ -6,7 +6,7 @@
 
     <title>Services | Bhanu Photography</title>
 
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=5">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,7 +14,16 @@
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
 
     <link rel="stylesheet"
-          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <style>
+    div#custom-photo-frames.service-card {
+        border: 1px solid #d4af37 !important;
+        border-radius: 15px !important;
+        padding: 25px !important;
+        box-sizing: border-box !important;
+    }
+    </style>
 </head>
 
 <body>
@@ -409,6 +418,137 @@
 
         </div>
 
+        <!-- SAREE CEREMONY -->
+
+        <div class="service-card reverse"
+        
+            id="saree-ceremony">
+        
+        <div class="service-image">
+            
+            <img src="images/saree.jpg"
+                alt="Saree Ceremony Photography">
+                
+                <div class="service-icon">
+                    
+                    <i class="fa-solid fa-camera-retro"></i>
+                </div>
+        </div>
+        
+        <div class="service-content">
+            
+            <span class="number">06</span>
+            
+            <h2>Saree Ceremony Photography</h2>
+
+            <p>
+                Celebrate traditional milestones with
+                beautiful photography and timeless memories.
+            </p>
+
+            <ul>
+                <li>
+                    <i class="fa-solid fa-check"></i>
+                        Traditional Photography
+                </li>
+
+                <li>
+                    <i class="fa-solid fa-check"></i>
+                        Candid Photography
+                </li>
+
+                <li>
+                    <i class="fa-solid fa-check"></i>
+                        Family Portraits
+                </li>
+
+                <li>
+                    <i class="fa-solid fa-check"></i>
+                        Professional Editing
+                </li>
+            </ul>
+
+            <a href="booking.html" class="service-btn">
+                Book Ceremony
+                <i class="fa-solid fa-arrow-right"></i>
+            </a>
+
+            <!-- NEW VIEW PACKAGES BUTTON -->
+
+            <a href="pricing.html#maturity-pricing"
+                class="service-btn">
+
+                View Packages
+                <i class="fa-solid fa-arrow-right"></i>
+
+            </a>
+
+        </div>
+
+        </div>
+
+
+        <!-- CUSTOM PHOTO FRAMES -->
+
+        <div class="service-card"
+
+            id="custom-photo-frames">
+
+            <div class="service-image">
+                <img src="images/photo-frame.jpg"
+                    alt="Custom Photo Frames">
+                    
+                    <div class="service-icon">
+                        <i class="fa-solid fa-image"></i>
+                    </div>
+            </div>
+        
+
+        <div class="service-content">
+            
+            <span class="number">07</span>
+            
+            <h2>Custom Photo Frames</h2>
+
+            <p>
+                Turn your favourite photographs into
+                beautiful framed memories.
+            </p>
+
+            <ul>
+                <li>
+                    <i class="fa-solid fa-check"></i>
+                        Multiple Frame Sizes
+                </li>
+ 
+                <li>
+                    <i class="fa-solid fa-check"></i>
+                        Custom Photo Frames
+                </li>
+
+                <li>
+                    <i class="fa-solid fa-check"></i>
+                        High Quality Photo Printing
+                </li>
+
+                <li>
+                    <i class="fa-solid fa-check"></i>
+                    Affordable Prices
+                </li>
+            </ul>
+
+            <a href="pricing.html#photo-frames"
+                class="service-btn">
+
+                    View Sizes & Prices
+                <i class="fa-solid fa-arrow-right"></i>
+
+            </a>
+
+        </div>
+
+        </div>
+
     </div>
 
 </section>
@@ -617,18 +757,6 @@
 </footer>
 
 
-<script>
-
-const menuBtn = document.getElementById("menuBtn");
-const navMenu = document.getElementById("navMenu");
-
-menuBtn.addEventListener("click", () => {
-
-    navMenu.classList.toggle("show");
-
-});
-
-</script>
-
+<script src="script.js?v=5"></script>
 </body>
 </html>

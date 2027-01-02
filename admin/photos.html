@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <title>Manage Photos | Bhanu Photography</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #0b0b0b;
+            color: white;
+            font-family: Arial, sans-serif;
+        }
+
+        header {
+            padding: 20px 6%;
+            border-bottom: 1px solid #d4af37;
+            background: #111;
+        }
+
+        header a {
+            color: #d4af37;
+            text-decoration: none;
+        }
+
+        main {
+            width: 92%;
+            max-width: 1200px;
+            margin: 30px auto;
+        }
+
+        h1, h2 {
+            color: #d4af37;
+        }
+
+        .panel {
+            background: #181818;
+            border: 1px solid #806b32;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin: 15px 0 8px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 13px;
+            background: #111;
+            color: white;
+            border: 1px solid #806b32;
+            border-radius: 8px;
+        }
+
+        button {
+            background: #d4af37;
+            color: #111;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 7px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 12px;
+        }
+
+        button:disabled {
+            opacity: .5;
+            cursor: not-allowed;
+        }
+
+        .photo-grid {
+            display: grid;
+            grid-template-columns:
+                repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+            gap: 20px;
+        }
+
+        .photo-card {
+            background: #141414;
+            border: 1px solid #806b32;
+            padding: 15px;
+            border-radius: 12px;
+        }
+
+        .photo-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .delete-btn {
+            background: #b52b2b;
+            color: white;
+            margin-left: 8px;
+        }
+
+        #status {
+            color: #d4af37;
+            overflow-wrap: anywhere;
+            white-space: pre-line;
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+
+        @media (max-width: 600px) {
+
+            .panel {
+                padding: 18px;
+            }
+
+            .photo-grid {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<header>
+
+    <a href="/admin/admin.html">
+        ← Back to Admin Dashboard
+    </a>
+
+</header>
+
+<main>
+
+    <h1>Manage Gallery Photos</h1>
+
+    <p id="status" role="status"></p>
+
+    <section class="panel" id="loginPanel">
+
+        <h2>Admin Access</h2>
+
+        <form id="unlockForm">
+
+            <label>Private Gallery Admin Key</label>
+
+            <input type="password"
+                   id="adminKey"
+                   autocomplete="off"
+                   required>
+
+            <button type="submit">Unlock Gallery</button>
+
+        </form>
+
+    </section>
+
+    <div id="management" hidden>
+
+        <button type="button" id="lockButton">
+            Lock Gallery
+        </button>
+
+        <section class="panel">
+
+            <h2>Upload New Photos</h2>
+
+            <form id="uploadForm">
+
+                <label>Photography Category</label>
+
+                <select id="category" required></select>
+
+                <label>Photo Title (Optional)</label>
+
+                <input type="text"
+                       id="title"
+                       maxlength="130"
+                       placeholder="Enter photo title">
+
+                <label>Select Photos</label>
+
+                <input type="file"
+                       id="photos"
+                       accept="image/jpeg,image/png,image/webp"
+                       multiple
+                       required>
+
+                <button type="submit">
+                    Upload &amp; Publish
+                </button>
+
+            </form>
+
+        </section>
+
+        <section class="panel">
+
+            <h2>Published Photos</h2>
+
+            <div class="photo-grid" id="photoList"></div>
+
+        </section>
+
+    </div>
+
+</main>
+
+<script>
+
+const API = "https://bhanu-photography.onrender.com/api/gallery";
+
+const categories = {
+
+    wedding: "Wedding Photography",
+    prewedding: "Pre-Wedding",
+    birthday: "Birthday Photography",
+    baby: "Baby Photography",
+    portrait: "Portrait Photography",
+    saree: "Saree Ceremony",
+    frames: "Custom Photo Frames"
+
+};
+
+let adminKey = "";
+let busy = false;
+
+const $ = id => document.getElementById(id);
+
+function showStatus(message) {
+    $("status").textContent = message;
+}
+
+function addCategories(select, selected = "") {
+
+    select.replaceChildren();
+
+    Object.entries(categories).forEach(([value, label]) => {
+
+        select.add(new Option(
+            label,
+            value,
+            false,
+            value === selected
+        ));
+
+    });
+
+}
+
+addCategories($("category"));
+
+async function request(path = "", method = "GET", data = null) {
+
+    const headers = {};
+
+    if (adminKey) {
+        headers.Authorization = "Bearer " + adminKey;
+    }
+
+    if (data) {
+        headers["Content-Type"] = "application/json";
+    }
+
+    const response = await fetch(API + path, {
+
+        method,
+        headers,
+        cache: "no-store",
+        body: data ? JSON.stringify(data) : undefined
+
+    });
+
+    const result = await response.json().catch(() => ({}));
+
+    if (!response.ok) {
+
+        throw new Error(
+            result.message || "Request failed"
+        );
+
+    }
+
+    return result;
+
+}
+
+// UNLOCK
+
+$("unlockForm").addEventListener("submit", async e => {
+
+    e.preventDefault();
+
+    adminKey = $("adminKey").value.trim();
+
+    try {
+
+        await request("/admin/check");
+
+        $("adminKey").value = "";
+        $("loginPanel").hidden = true;
+        $("management").hidden = false;
+
+        await loadPhotos();
+
+    } catch (error) {
+
+        adminKey = "";
+        showStatus(error.message);
+
+    }
+
+});
+
+// LOCK
+
+$("lockButton").addEventListener("click", () => {
+
+    if (busy) return;
+
+    adminKey = "";
+
+    $("management").hidden = true;
+    $("loginPanel").hidden = false;
+    $("photoList").replaceChildren();
+
+    showStatus("");
+
+});
+
+// COMPRESS PHOTO
+
+async function compressPhoto(file) {
+
+    if (
+        !["image/jpeg", "image/png", "image/webp"].includes(file.type) ||
+        file.size > 20 * 1024 * 1024
+    ) {
+        throw new Error("Unsupported or oversized image");
+    }
+
+    const url = URL.createObjectURL(file);
+
+    try {
+
+        const image = new Image();
+
+        await new Promise((resolve, reject) => {
+
+            image.onload = resolve;
+            image.onerror = reject;
+            image.src = url;
+
+        });
+
+        let scale = Math.min(
+            1,
+            1600 / Math.max(image.naturalWidth, image.naturalHeight)
+        );
+
+        const canvas = document.createElement("canvas");
+        const context = canvas.getContext("2d");
+
+        for (let attempt = 0; attempt < 8; attempt++) {
+
+            canvas.width = Math.max(
+                1,
+                Math.round(image.naturalWidth * scale)
+            );
+
+            canvas.height = Math.max(
+                1,
+                Math.round(image.naturalHeight * scale)
+            );
+
+            context.fillStyle = "white";
+
+            context.fillRect(
+                0, 0, canvas.width, canvas.height
+            );
+
+            context.drawImage(
+                image, 0, 0, canvas.width, canvas.height
+            );
+
+            const data = canvas.toDataURL("image/jpeg", 0.75);
+
+            const encoded = data.split(",")[1];
+
+            if (encoded.length <= 682660) {
+                return encoded;
+            }
+
+            scale *= 0.8;
+
+        }
+
+        throw new Error("Unable to compress photo");
+
+    } finally {
+
+        URL.revokeObjectURL(url);
+
+    }
+
+}
+
+// UPLOAD PHOTOS
+
+$("uploadForm").addEventListener("submit", async e => {
+
+    e.preventDefault();
+
+    if (busy) return;
+
+    const files = Array.from($("photos").files);
+    const category = $("category").value;
+    const title = $("title").value.trim();
+
+    if (!files.length || files.length > 10) {
+
+        showStatus("Select 1 to 10 photos.");
+        return;
+
+    }
+
+    busy = true;
+
+    const button = e.currentTarget.querySelector("button");
+    button.disabled = true;
+
+    let uploaded = 0;
+
+    const failures = [];
+
+    try {
+
+        for (const file of files) {
+
+            try {
+
+                showStatus("Uploading " + file.name + "...");
+
+                await request("", "POST", {
+
+                    title: (title || file.name).slice(0, 140),
+                    category,
+                    image_base64: await compressPhoto(file)
+
+                });
+
+                uploaded++;
+
+            } catch (error) {
+
+                failures.push(file.name + ": " + error.message);
+
+            }
+
+        }
+
+        $("uploadForm").reset();
+
+        await loadPhotos();
+
+        showStatus(
+            uploaded + " photo(s) published." +
+            (failures.length ? "\n" + failures.join("\n") : "")
+        );
+
+    } catch (error) {
+
+        showStatus(
+            uploaded + " photo(s) uploaded. " + error.message
+        );
+
+    } finally {
+
+        busy = false;
+        button.disabled = false;
+
+    }
+
+});
+
+// LOAD PHOTOS
+
+async function loadPhotos() {
+
+    const data = await request();
+
+    const list = $("photoList");
+
+    list.replaceChildren();
+
+    if (!data.photos.length) {
+
+        list.textContent = "No uploaded photos yet.";
+        return;
+
+    }
+
+    data.photos.forEach(photo => {
+
+        const card = document.createElement("div");
+
+        card.className = "photo-card";
+
+        const img = new Image();
+
+        img.src = API + "/" + photo.id + "/image";
+        img.alt = photo.title;
+        img.loading = "lazy";
+
+        const title = document.createElement("input");
+        title.value = photo.title;
+        title.maxLength = 140;
+
+        const select = document.createElement("select");
+        addCategories(select, photo.category);
+
+        const save = document.createElement("button");
+        save.textContent = "Save Changes";
+
+        const del = document.createElement("button");
+        del.textContent = "Delete";
+        del.className = "delete-btn";
+
+        save.addEventListener("click", async () => {
+
+            if (busy) return;
+
+            try {
+
+                await request("/" + photo.id, "PATCH", {
+
+                    title: title.value.trim(),
+                    category: select.value
+
+                });
+
+                showStatus("Photo updated successfully.");
+
+                await loadPhotos();
+
+            } catch (error) {
+
+                showStatus(error.message);
+
+            }
+
+        });
+
+        del.addEventListener("click", async () => {
+
+            if (busy) return;
+
+            if (!confirm("Permanently delete this photo?")) {
+                return;
+            }
+
+            try {
+
+                await request("/" + photo.id, "DELETE");
+
+                await loadPhotos();
+
+                showStatus("Photo deleted successfully.");
+
+            } catch (error) {
+
+                showStatus(error.message);
+
+            }
+
+        });
+
+        card.append(img, title, select, save, del);
+        list.appendChild(card);
+
+    });
+
+}
+
+</script>
+
+</body>
+
+</html>
